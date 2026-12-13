@@ -69,7 +69,7 @@
         }
     },
     "linux-openlook": {
-        "image": "native-openlook-sdk:1",
+        "image": "native-openlook-sdk:3",
         "dockerfile": "{native}/scripts/linux/openlook",
         "cmake": [
             "-DTOOLKIT=OPENLOOK"
@@ -94,7 +94,8 @@
         }
     },
     "linux-wmaker": {
-        "image": "wischner/gcc-x86_64-linux-window-maker:latest",
+        "image": "native-wmaker-sdk:1",
+        "dockerfile": "{native}/scripts/linux/wmaker",
         "cmake": [
             "-DTOOLKIT=WMAKER"
         ],
@@ -149,7 +150,7 @@
         }
     },
     "haiku": {
-        "image": "wischner/gcc-x86_64-haiku:1.1.0",
+        "image": "wischner/gcc-x86_64-haiku:latest",
         "cmake": [
             "-DCMAKE_TOOLCHAIN_FILE={native}/scripts/cmake/toolchain-haiku.cmake"
         ],

@@ -39,6 +39,18 @@ Unit tests pass 1,801 of 1,801 under ASan and UBSan in
 - **Windows, Wayland, elementary, Haiku, macOS:** text routing is written in
   Native, and all but macOS compile here, but Isaac has not been run on them.
 
+## Compilation SDK refresh (2026-12-13)
+
+Platform builds now select Native's `native-openlook-sdk:3` and
+`native-wmaker-sdk:1` Dockerfiles, including the aligned OLGX button API and
+WINGs lifetime/file-filter fixes. Haiku follows the published `latest` image
+instead of SDK 1.1.0. These definitions require Native `29628ad` or later.
+All published compiler images were checked with `docker pull`, and all four
+local SDK images rebuilt successfully from that Native revision. `make -j4
+native` built the SDL2 library and resource compiler successfully. Full Isaac
+builds and desktop tests were not rerun for this refresh.
+The earlier desktop results below predate this SDK refresh.
+
 ## OPEN LOOK startup correction (2026-11-24)
 
 Native's OPEN LOOK `tab_view` now omits the page Panel for selection-only
@@ -51,7 +63,7 @@ main window. These checks do not establish real keyboard-input acceptance.
 
 OPEN LOOK toolbar groups and popup-menu separators use whitespace. Popup gaps
 are half the OLGX button height, matching olwm's desktop menu, with no lines.
-Builds and F5 use `native-openlook-sdk:1`, built from Native's
+The November validation used `native-openlook-sdk:1`, built from Native's
 `scripts/linux/openlook/Dockerfile`; its XView patch keeps compact menu sizing,
 painting offsets and hit testing aligned. Native's desktop regression checks
 blank pixels and exact gap height in command and checkable popups, including

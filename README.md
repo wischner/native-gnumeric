@@ -38,6 +38,13 @@ into `build/deps/native`. Explicit `NATIVE_REF` or `NATIVE_URL` select that cach
 clone even when a sibling exists; `make update-native` refreshes only the clone.
 `NATIVE_ROOT=/path/to/native` overrides the selection.
 
+Platform builds use the published `latest` compiler images, including Haiku.
+OPEN LOOK uses `native-openlook-sdk:3`, and Window Maker uses
+`native-wmaker-sdk:1`, built from Native's Dockerfiles with its toolkit fixes.
+These SDK definitions require Native `29628ad` or later. Wayland/elementary
+and Windows also use locally built SDK images. After updating Native, rebuild
+these images from its Dockerfiles to pick up changes under an existing tag.
+
 **VS Code F5** builds and debugs the selected backend. Profiles are named
 `<name>, <env>`: `SDL2, Local`, `X11, Xephyr`, `GEM, Rasta` and so on.
 
